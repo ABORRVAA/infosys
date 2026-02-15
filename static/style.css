@@ -1,0 +1,123 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#1e3c72,#2a5298);
+}
+
+/* Container */
+.container{
+width:100%;
+display:flex;
+justify-content:center;
+}
+
+/* Card */
+.box{
+background:#fff;
+width:380px;
+padding:40px;
+border-radius:14px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:5px;
+}
+
+.subtitle{
+text-align:center;
+color:gray;
+font-size:14px;
+margin-bottom:25px;
+}
+
+/* Inputs */
+.input-group{
+margin-bottom:18px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:6px;
+font-weight:600;
+}
+
+.input-group input,
+.input-group select{
+width:100%;
+padding:11px;
+border-radius:8px;
+border:1px solid #ccc;
+transition:0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus{
+border-color:#2a5298;
+outline:none;
+}
+
+/* Button */
+button{
+width:100%;
+padding:13px;
+border:none;
+border-radius:10px;
+background:#2a5298;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1e3c72;
+transform:scale(1.02);
+}
+
+/* Switch link */
+.switch{
+text-align:center;
+margin-top:18px;
+font-size:14px;
+}
+
+.switch a{
+color:#2a5298;
+font-weight:600;
+text-decoration:none;
+}
+
+.switch a:hover{
+text-decoration:underline;
+}
+
+/* Flash */
+.flash{
+background:#ffdede;
+color:#b30000;
+padding:10px;
+border-radius:8px;
+margin-bottom:15px;
+text-align:center;
+}
+
+.box h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+.box p{
+text-align:center;
+color:gray;
+}

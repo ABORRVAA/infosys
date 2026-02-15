@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Site Survey</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    font-family:Arial;
+}
+
+.box{
+    background:white;
+    padding:40px;
+    width:350px;
+    border-radius:12px;
+    box-shadow:0px 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5563c1;
+}
+
+a{
+    text-decoration:none;
+    color:#667eea;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Site Survey Login</h2>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>
+        Don't have an account?
+        <a href="/register_page">Register</a>
+    </p>
+
+</div>
+
+<script>
+
+function login(){
+
+fetch("/login",{
+
+    method:"POST",
+
+    headers:{
+        "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+
+        username:document.getElementById("username").value,
+        password:document.getElementById("password").value
+
+    })
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+    // ✅ If token exists → success
+    if(data.token){
+
+        localStorage.setItem("token", data.token);
+
+        alert(data.msg);
+
+        window.location.href="/dashboard_page";
+
+    }else{
+
+        alert(data.msg);
+
+    }
+
+})
+.catch(err=>{
+
+    alert("Server Error!");
+    console.log(err);
+
+})
+
+}
+
+</script>
+
+</body>
+</html>

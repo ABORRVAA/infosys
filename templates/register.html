@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#36d1dc,#5b86e5);
+    font-family:Arial;
+}
+
+.box{
+    background:white;
+    padding:35px;
+    width:360px;
+    border-radius:10px;
+    box-shadow:0px 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#5b86e5;
+    color:white;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#4a6fd1;
+}
+
+a{
+    text-decoration:none;
+    color:#5b86e5;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Create Account</h2>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+
+    <p>Already have an account?
+        <a href="/login_page">Login</a>
+    </p>
+
+</div>
+
+<script>
+
+function register(){
+
+fetch("http://127.0.0.1:5000/register",{
+
+    method:"POST",
+
+    headers:{
+        "Content-Type":"application/json"
+    },
+
+    body:JSON.stringify({
+
+        username:document.getElementById("username").value,
+        password:document.getElementById("password").value
+
+    })
+
+})
+.then(res=>res.json())
+.then(data=>{
+
+    alert(data.msg);
+
+    if(data.msg === "User registered successfully"){
+        window.location.href="/login_page";
+    }
+
+})
+.catch(err=>{
+    alert("Server error!");
+})
+
+}
+
+</script>
+
+</body>
+</html>

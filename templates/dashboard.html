@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Site Survey</title>
+
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:Arial, sans-serif;
+            background:linear-gradient(135deg,#1abc9c,#3498db);
+        }
+
+        .card{
+            background:white;
+            padding:40px;
+            border-radius:12px;
+            width:420px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        h1{
+            margin-bottom:10px;
+        }
+
+        p{
+            color:#555;
+        }
+
+        button{
+            margin-top:20px;
+            padding:12px 20px;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        .logout{
+            background:#e74c3c;
+            color:white;
+        }
+
+        .logout:hover{
+            background:#c0392b;
+        }
+    </style>
+
+    <script>
+        // 🔐 Check token on page load
+        const token = localStorage.getItem("token");
+
+        if(!token){
+            alert("Please login first!");
+            window.location.href = "/login_page";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1 id="welcome">Loading...</h1>
+    <p>Welcome to the Site Survey Dashboard</p>
+
+    <button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+    // 🔐 Fetch protected dashboard data
+    fetch("/dashboard",{
+        method:"GET",
+        headers:{
+            "Authorization":"Bearer " + token
+        }
+    })
+    .then(res => {
+        if(res.status === 401 || res.status === 422){
+            throw new Error("Unauthorized");
+        }
+        return res.json();
+    })
+    .then(data => {
+        document.getElementById("welcome").innerText = data.message;
+    })
+    .catch(() => {
+        alert("Session expired. Please login again.");
+        localStorage.removeItem("token");
+        window.location.href = "/login_page";
+    });
+
+    // 🚪 Logout
+    function logout(){
+        localStorage.removeItem("token");
+        window.location.href = "/login_page";
+    }
+</script>
+
+</body>
+</html>
